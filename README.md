@@ -1,91 +1,67 @@
-# Hi, I'm Benjamin Chukwu
+# Benjamin Chukwu
 
-Early-career **IT Support** professional based in Lagos, Nigeria, building toward systems administration and infrastructure. I work hands-on with Windows and Linux systems, PC hardware, local networks, recovery, virtualization, and user support. I am **CompTIA Security+ certified**, passed **CompTIA A+ Core 1 in October 2026**, and am preparing for **Core 2**.
+I provide **IT support** in Lagos, Nigeria. I troubleshoot Windows and Linux computers, help people recover files and get devices back on their networks. I hold **CompTIA A+** and **CompTIA Security+**.
 
-My longer-term direction is **IT Support → Systems Administration → Infrastructure / DevOps**, with an increasing focus on systems automation.
+My next step is systems administration and infrastructure. I practise networking and diagnostic automation in personal labs, with a longer-term interest in DevOps. I use this profile to document what failed, how I narrowed it down and how I checked the fix.
 
-## Current focus
+## Selected troubleshooting work
 
-- Troubleshooting Windows and Linux systems in real user environments
-- Windows Server and Active Directory practice in personal labs
-- Networking fundamentals, diagnostics, DNS/DHCP, LAN/Wi-Fi, and packet analysis
-- KVM/QEMU and libvirt virtualization
-- AWS infrastructure through practical deployments
-- Bash and PowerShell fundamentals for repeatable administration
-- Documentation, validation, and recovery-first troubleshooting
+| Case | What I did | How I checked it |
+| --- | --- | --- |
+| [Ventoy storage recovery](https://github.com/BenjaminChukwu05/fix_disk_utility) | Fedora and Windows disagreed about an exFAT volume. I backed up 157,342 files (about 321 GB), checked the copy and repaired the filesystem metadata. | Compared the original files by checksum after repair, then tested UEFI boot and ISO launch. |
+| [Fedora boot recovery](https://github.com/BenjaminChukwu05/fedora-grub-luks-offline-upgrade-guide) | Traced a GRUB prompt after an upgrade to the boot sequence for an encrypted partition and corrected the EFI configuration. | Confirmed a normal reboot. I tested the update hook during an online transaction. A fresh offline upgrade remains untested. |
+| [Fedora TLS troubleshooting](https://github.com/BenjaminChukwu05/fedora-iloader-tls-fix) | Isolated an iLoader certificate-chain failure after checking DNS and TCP connectivity. I scripted an application-specific CA bundle and launcher. | Tested certificate verification with the system trust store unchanged. |
 
-## Selected work and labs
+More [technical incident reports](https://github.com/BenjaminChukwu05/technical-incident-reports) cover device recovery, backups and dual-boot troubleshooting. I record unresolved issues alongside the checks that passed.
 
-### [Cross-platform storage recovery](https://github.com/BenjaminChukwu05/fix_disk_utility)
-Repaired a Ventoy exFAT utility drive across Fedora and Windows after backing up approximately 321 GB across 157,342 files and verifying the copy with checksums. Reconciled conflicting Linux and Windows filesystem diagnostics, repaired the metadata with CHKDSK, compared the existing files again, and verified UEFI boot and ISO launch. The case study distinguishes filesystem recovery from a separate, authorized encrypted-HDD repurposing task.
+## Diagnostics and infrastructure
 
-### [Fedora iLoader TLS troubleshooting](https://github.com/BenjaminChukwu05/fedora-iloader-tls-fix)
-Isolated a certificate-chain validation failure after confirming DNS and TCP connectivity. Documented and scripted an application-specific CA bundle and launcher while retaining TLS verification and leaving the system trust store unchanged.
+**Systems Administration Toolkit** · I developed read-only Bash and PowerShell scripts to collect network, storage, service, firewall and virtualization diagnostics on Linux, Windows and KVM/libvirt hosts. I keep evidence collection separate from changes to the machine.
 
-### AWS PrestaShop deployment
-Deployed PrestaShop using an Ubuntu EC2 web/application server and a separate Amazon RDS MySQL database. Configured security-group-restricted EC2-to-RDS connectivity, Apache/PHP, SSH access, and database permissions. During installation, diagnosed an out-of-memory failure that caused Apache workers to be killed and resolved it with persistent swap before verifying the deployment.
+**Windows endpoint support** · I provisioned a Windows 11 thin client using a reviewed PowerShell profile, checked the optional app cleanup and resolved a missing framework dependency that prevented WinGet from running.
 
-### Virtualized Windows & Linux infrastructure lab
-Built a multi-node lab with KVM/QEMU and libvirt using Windows Server, Windows 11, and Linux guests. Practised Active Directory, users/groups, Group Policy, virtual networking, service troubleshooting, and permissions.
+**Windows and Linux lab** · I build and run virtual machines with KVM/QEMU and libvirt and practise Windows Server, Active Directory and Group Policy. When file transfers worked in only one direction between a Fedora host and a Windows guest, I traced the issue to the host firewall, tested a narrow change and verified transfers in both directions.
 
-### [Internal Network Discovery with Nmap](https://github.com/BenjaminChukwu05/Network_Discovery_Using_Nmap)
-Used a bridged Kali Linux VM to discover hosts on a home network, troubleshoot subnet and reachability issues, enumerate services, and document the reasoning behind each step.
+**AWS deployment** · In a personal project, I deployed PrestaShop on Ubuntu EC2 with a separate RDS MySQL database. I traced a failed installation to memory exhaustion, configured persistent swap and verified that installation completed.
 
-### [Study Engine Anki Toolkit](https://github.com/BenjaminChukwu05/study_engine_anki_toolkit)
-Built a validation-first toolkit for maintaining structured Anki study material, including Python validators, synthetic fixtures, tests, and migration documentation. The project reflects the same approach I try to use in systems work: audit first, preserve data, make controlled changes, and verify the outcome.
+## Automation and learning
+
+- [Study Engine Anki Toolkit](https://github.com/BenjaminChukwu05/study_engine_anki_toolkit) · Python validators, tested card templates and synthetic tests for checking study data before import.
+- [ProPresenter Service Scheduler](https://github.com/BenjaminChukwu05/propresenter-service-scheduler) · An early Python prototype that reads a CSV schedule and uses the ProPresenter API for countdowns and stage messages. It includes a dry run to preview the schedule.
+- [Home network discovery](https://github.com/BenjaminChukwu05/Network_Discovery_Using_Nmap) · An earlier Nmap learning log with a correction explaining what the original evidence could establish.
 
 ## Experience
 
-### E-Channel Operations Officer (Internship) — Liquidcrest Microfinance Bank Limited
-**October 2026 – Present | Lagos, Nigeria**
+**E-Channel Operations Officer (Internship) · Liquidcrest Microfinance Bank Limited**  
+Digital Banking Division · October 2026 – Present  
+I review payment exceptions, validate records and prepare Excel reports for escalation. I track POS terminal assignments and repairs, coordinate service requests and reconcile card deliveries against digital records.
 
-I work in the Digital Banking Division with business applications, operational records, and cross-team communication. This is digital banking operations experience; my Windows Server, Active Directory, and AWS work described here comes from personal labs and deployments.
+**Freelance IT & Computer Support · Self-Employed**  
+January 2024 – Present  
+I help individuals and small clients with boot failures, hardware upgrades, operating system installation, file migration, recovery, peripherals and local network problems.
 
-### Freelance IT & Computer Support — Self-Employed
-**January 2024 – Present | Lagos, Nigeria**
+**AV & Technical Support Volunteer · RCCG GSP**  
+September 2022 – Present  
+I troubleshoot live presentation, broadcast and display systems, document workflows and have trained 10+ volunteers.
 
-I provide IT support for individuals and small clients, including hardware/software troubleshooting, OS installation and recovery, file migration, backups, peripherals, and basic network issues.
+**Media & Presentation Operator (Contract) · Film Joints Awards**  
+February – March 2026  
+I coordinated ProPresenter cues, nominee reels and stage playback with the audio and stage teams.
 
-### AV & Technical Support Volunteer — RCCG Good Shepherd Parish (GSP)
-**September 2022 – Present | Lagos, Nigeria**
+**IT Support Intern / Computer Operator · Norris Business Center**  
+May 2018 – December 2020  
+I supported desktop software, drivers, printers, scanners and document processing.
 
-I support live presentation, broadcast, display, cabling, and network-connected systems using ProPresenter, EasyWorship, and ATEM Software Control. I also document workflows and train volunteers.
+## Education and credentials
 
-### Media & Presentation Operator (Contract) — Film Joints Awards
-**February 2026 – March 2026 | Lagos, Nigeria**
+**B.Sc. Industrial Mathematics and Computer Science** · University of Lagos (UNILAG) · Completed August 2026
 
-Managed presentation cues, nominee reels, and live stage media playback through ProPresenter, coordinating timing with audio and stage teams.
+| Certification | Exams | Issued | Valid through |
+| --- | --- | --- | --- |
+| [CompTIA A+ ce Certification](https://www.credly.com/badges/98418204-880c-44bb-af49-499ff585a372/public_url) | 220-1201 and 220-1202 | 11 December 2026 | 11 December 2029 |
+| [CompTIA Security+ ce Certification](https://www.credly.com/badges/3536b06c-7cb3-4472-9ad3-078b8a0b264e/public_url) | SY0-701 | 9 April 2025 | 9 April 2028 |
 
-### IT Support Intern / Computer Operator — Norris Business Center
-**May 2018 – December 2020 | Lagos, Nigeria**
+**Training** · CompTIA Tech+ coursework, TryHackMe Pre Security (Legacy) in June 2025 and GOMYCODE’s Introduction to Cyber Security / Security+ 701 training diploma in September 2024.  
+**Job simulation** · Mastercard Cybersecurity on Forage, October 2024.
 
-Supported desktop software, drivers, printers/scanners, peripherals, document processing, and customer requests.
-
-## Education
-
-**B.Sc. Industrial Mathematics and Computer Science — University of Lagos (UNILAG)**  
-Completed August 2026.
-
-## How I work
-
-I prefer a simple troubleshooting loop:
-
-**understand the problem → collect evidence → isolate the cause → make the smallest sensible change → verify → document**
-
-GitHub is both a portfolio and a learning log. Some repositories are polished projects; others document experiments, mistakes, troubleshooting, and what I learned from them.
-
-## Certifications & learning
-
-- CompTIA Security+ (SY0-701) — April 2025
-- CompTIA A+ Core 1 — passed October 2026; preparing for Core 2 (full A+ certification not yet earned)
-- CompTIA Tech+ — completed training, not exam certification
-- TryHackMe Pre-Security — June 2025
-- GOMYCODE Introduction to Cyber Security / Security+ 701 Training — Diploma, September 2024
-- Mastercard Cybersecurity Job Simulation (Forage) — October 2024
-
-## Connect
-
-- [LinkedIn](https://www.linkedin.com/in/benjamin-chukwu-106a03281/)
-- [TryHackMe](https://tryhackme.com/p/A.buka)
-- [Hashnode](https://hashnode.com/@A-buka)
-- [X / Twitter](https://x.com/Benjami39972425)
+[LinkedIn](https://www.linkedin.com/in/benjamin-chukwu-106a03281/) · [Credly](https://www.credly.com/users/benjamin-chukwu.8de3b77d) · [Hashnode](https://hashnode.com/@A-buka) · [A.buka Analyzes](https://abuka-analyzes.hashnode.dev/) · [TryHackMe](https://tryhackme.com/p/A.buka) · [X](https://x.com/Benjami39972425)
